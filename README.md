@@ -8,7 +8,7 @@ The core model separates customers, addresses, products, categories, orders, pay
 
 This keeps repeating facts in their own tables, uses foreign keys to protect relationships, and avoids storing derived totals that can become inconsistent. The design targets third normal form for the modeled entities.
 
-\`\`\`mermaid
+```mermaid
 erDiagram
   CUSTOMERS ||--o{ CUSTOMER_ADDRESSES : has
   ADDRESSES ||--o{ CUSTOMER_ADDRESSES : linked
@@ -19,19 +19,19 @@ erDiagram
   CATEGORIES ||--o{ PRODUCT_CATEGORIES : groups
   ORDERS ||--o{ PAYMENTS : paid_by
   ORDERS ||--o{ SHIPMENTS : fulfilled_by
-\`\`\`
+```
 
 ## Run it
 
 Requires PostgreSQL 14 or newer and an empty database:
 
-\`\`\`sh
+```sh
 psql -d ecommerce_lab -f sql/01_schema.sql
 psql -d ecommerce_lab -f sql/02_sample_data.sql
 psql -d ecommerce_lab -f sql/03_queries.sql
-\`\`\`
+```
 
-The sample-data file uses \`ON CONFLICT DO NOTHING\`, so it can be rerun. Use a disposable database for learning. To reset only this project schema, run \`DROP SCHEMA commerce CASCADE;\` before setup.
+The sample-data file uses `ON CONFLICT DO NOTHING`, so it can be rerun. Use a disposable database for learning. To reset only this project schema, run `DROP SCHEMA commerce CASCADE;` before setup.
 
 ## Example queries
 
@@ -39,6 +39,6 @@ The query file includes an order detail join, customer lifetime spend, product/c
 
 ## Structure
 
-- \`sql/01_schema.sql\` — normalized tables, constraints, and indexes
-- \`sql/02_sample_data.sql\` — fictional shop records
-- \`sql/03_queries.sql\` — commented SQL examples
+- `sql/01_schema.sql` — normalized tables, constraints, and indexes
+- `sql/02_sample_data.sql` — fictional shop records
+- `sql/03_queries.sql` — commented SQL examples
