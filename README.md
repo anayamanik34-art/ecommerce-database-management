@@ -42,3 +42,15 @@ The query file includes an order detail join, customer lifetime spend, product/c
 - `sql/01_schema.sql` — normalized tables, constraints, and indexes
 - `sql/02_sample_data.sql` — fictional shop records
 - `sql/03_queries.sql` — commented SQL examples
+
+## Screenshots and sample output
+
+This database-design project has no application screenshot. The Mermaid entity-relationship diagram above and the commented queries in sql/03_queries.sql show the model and example reporting workflow.
+
+## Tech stack
+
+PostgreSQL 14+ · relational modeling · SQL constraints, indexes, and reporting queries.
+
+## Business value
+
+Separating customers, orders, payments, shipments, and order items provides a foundation for consistent operational records and sales reporting while preserving order-time prices and discounts.
